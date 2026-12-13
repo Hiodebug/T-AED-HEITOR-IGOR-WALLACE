@@ -1,0 +1,59 @@
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const workspace = document.querySelector(".report-workspace");
+  const toggleButtons = document.querySelectorAll("[data-toggle-toc]");
+
+  function updateTocButtons(isHidden) {
+    toggleButtons.forEach(btn => {
+      btn.setAttribute("aria-expanded", String(!isHidden));
+      if (btn.dataset.toggleToc === "nav") {
+        const label = btn.querySelector(".toc-toggle-label");
+        if (label) {
+          label.textContent = isHidden ? "Mostrar sumário" : "Ocultar sumário";
+        }
+        btn.classList.toggle("is-collapsed", isHidden);
+      }
+    });
+  }
+
+  toggleButtons.forEach(btn => {
+    btn.addEventListener("click", function () {
+      if (!workspace) return;
+      const isHidden = workspace.classList.toggle("toc-hidden");
+      updateTocButtons(isHidden);
+    });
+  });
+
+  // Botões "Voltar ao topo" funcionais (independentes da barra sticky)
+  document.querySelectorAll('a[href="#topo"]').forEach(link => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (history.replaceState) {
+        history.replaceState(null, "", "#topo");
+      }
+    });
+  });
+
+  // Destaque suave da seção ativa no sumário lateral
+  const tocLinks = document.querySelectorAll(".glass-toc a[href^='#']");
+  const sections = Array.from(tocLinks)
+    .map(a => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if (sections.length && "IntersectionObserver" in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          tocLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+    sections.forEach(sec => obs.observe(sec));
+  }
+});
+</script>

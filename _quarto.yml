@@ -1,0 +1,9 @@
+project:
+  type: default
+
+lang: pt-BR
+
+execute:
+  echo: true
+  warning: false
+  message: false
