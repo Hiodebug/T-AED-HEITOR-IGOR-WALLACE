@@ -4,6 +4,6 @@ project:
 lang: pt-BR
 
 execute:
-  echo: true
+  echo: false
   warning: false
   message: false

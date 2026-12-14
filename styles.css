@@ -1313,87 +1313,8 @@ figure.quarto-float-fig img {
 }
 
 /* ==========================================================================
-   BLOCOS DE CÓDIGO R (APENAS DOBRÁVEL NATIVO POR BLOCO)
+   EQUAÇÕES MATHJAX E SEÇÃO DE DECLARAÇÃO DE IA
    ========================================================================== */
-details.code-fold {
-  margin: 0.85rem 0 1.1rem 0;
-}
-
-details.code-fold > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.48rem;
-  list-style: none;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--lime) !important;
-  background: rgba(204, 255, 0, 0.08) !important;
-  border: 1px solid rgba(204, 255, 0, 0.28) !important;
-  border-radius: 9999px;
-  padding: 0.38rem 0.95rem;
-  transition: all 0.2s var(--ease-ui);
-}
-
-details.code-fold > summary::-webkit-details-marker {
-  display: none;
-}
-
-details.code-fold > summary::before {
-  content: "▸";
-  font-size: 0.85em;
-}
-
-details.code-fold[open] > summary::before {
-  content: "▾";
-}
-
-details.code-fold > summary:hover {
-  background: rgba(204, 255, 0, 0.16) !important;
-  border-color: var(--lime) !important;
-}
-
-div.sourceCode {
-  background: #0a0c0e !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-left: 3px solid var(--lime) !important;
-  border-radius: 1.15rem !important;
-  margin-top: 0.6rem !important;
-  padding: 0.25rem 0.2rem;
-  overflow-x: auto;
-}
-
-pre.sourceCode,
-pre.sourceCode code {
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  font-family: var(--font-mono) !important;
-  font-size: 0.82rem !important;
-  line-height: 1.6 !important;
-  color: #e2e8f0 !important;
-}
-
-code span.co { color: #7f8ea3 !important; font-style: italic; }
-code span.kw, code span.cf { color: var(--lime) !important; font-weight: 600; }
-code span.st { color: #6ee7b7 !important; }
-code span.dv, code span.fl { color: #fbbf24 !important; }
-code span.fu { color: #38bdf8 !important; }
-code span.ot, code span.op { color: #cbd5e1 !important; }
-
-.code-copy-button {
-  background: transparent !important;
-  border: none !important;
-  color: var(--text-secondary) !important;
-}
-
-.code-copy-button:hover {
-  background: rgba(204, 255, 0, 0.12) !important;
-  color: var(--lime) !important;
-}
-
 mjx-container {
   color: #f4f4f5 !important;
   overflow-x: auto;
