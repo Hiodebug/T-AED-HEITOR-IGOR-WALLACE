@@ -50,20 +50,9 @@ quarto render index.qmd
 
 O comando executa todos os blocos de código em R sobre `student-por.csv` e gera o arquivo autocontido `index.html`.
 
-## Publicação no GitHub Pages
-
-1. Crie um **repositório público** no GitHub e envie os arquivos deste diretório (excluindo pastas temporárias como `.quarto/`, já listadas no `.gitignore`).
-2. No repositório no GitHub, acesse **Settings → Pages**.
-3. Em **Build and deployment**, selecione:
-   - **Source:** `Deploy from a branch`
-   - **Branch:** `main` (ou `master`) e pasta **`/ (root)`**
-4. Salve e aguarde a publicação automática. A página ficará acessível em:
-
-   `https://<seu-usuario>.github.io/<nome-do-repositorio>/`
-
 ## Página Publicada
 
-- **Relatório Web (GitHub Pages):** `[Inserir link após ativar o GitHub Pages]`
+- **Relatório Web (GitHub Pages):** `(https://hiodebug.github.io/T-AED-HEITOR-IGOR-WALLACE/)`
 
 ## Autoria
 
